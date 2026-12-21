@@ -1,154 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Little Garden of Us</title>
-<!-- Handwritten font (Caveat) + clean readable font (Quicksand). Falls back gracefully offline. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Little Garden of Us</title>
+
+  <!-- Handwritten and readable fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="petals" aria-hidden="true"></div>
-<button id="musicBtn" class="round" aria-pressed="false" aria-label="Turn music on or off">♪</button>
-<div id="toast" role="status" aria-live="polite"></div>
+  <div id="petals" aria-hidden="true"></div>
 
-<!-- 1. WELCOME -->
-<section id="welcome" class="screen active">
-  <h1>The Little Garden of Us</h1>
-  <p class="sub">Five flowers, five stories, one friendship.</p>
-  <button class="btn" id="enterBtn">Enter Our Little Garden</button>
-  <div id="miniGarden" class="mini-garden" aria-hidden="true"></div>
-  <div class="hill"></div>
-</section>
+  <button
+    id="musicBtn"
+    class="round"
+    aria-pressed="false"
+    aria-label="Turn music on or off"
+    type="button"
+  >♪</button>
 
-<!-- 2. GARDEN -->
-<section id="garden" class="screen">
-  <h2>Pick a flower ✿</h2>
-  <p class="hint">Tap a flower to open its letter. Watch for butterflies and little sparkles…</p>
-  <div id="flowers" class="flowers"></div>
-  <nav class="dock">
-    <button class="btn soft" data-go="scrapbook">Our Scrapbook</button>
-    <button class="btn soft" id="reminderBtn">Little Reminder</button>
-    <button class="btn" data-go="final">The Final Note</button>
-  </nav>
-  <div class="hill"></div>
-</section>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- 3. LETTER MODAL (envelope, then letter) -->
-<div id="modal" class="modal" hidden>
-  <div id="envWrap" class="stage">
-    <button id="envelope" class="envelope" aria-label="Open the envelope">
-      <span class="env-back"></span><span class="env-paper"></span><span class="env-front"></span>
-      <span class="env-flap"></span><span class="seal">♥</span>
+  <!-- 1. WELCOME SCREEN -->
+  <section id="welcome" class="screen active">
+    <h1>The Little Garden of Us</h1>
+    <p class="sub">Five flowers, five stories, one friendship.</p>
+
+    <button class="btn" id="enterBtn" type="button">
+      Enter Our Little Garden
     </button>
-    <p class="cap">Tap the envelope to open it</p>
-    <button class="btn soft js-close">Back to the garden</button>
-  </div>
 
-  <article id="letter" class="letter" hidden>
-    <h3 id="lName"></h3>
-    <p id="l-msg"></p>
-    <p id="l-comp"></p>
-    <p id="l-thanks"></p>
-    <p id="sign" class="sign"></p>
-    <div id="gift" class="gift"></div>
-    <div class="actions">
-      <button class="btn soft" id="editBtn">Edit this letter ✎</button>
-      <button class="btn js-close">Back to the garden</button>
-    </div>
-  </article>
-</div>
+    <div id="miniGarden" class="mini-garden" aria-hidden="true"></div>
+    <div class="hill"></div>
+  </section>
 
-<!-- 5. SCRAPBOOK -->
-<section id="scrapbook" class="screen paper">
-  <h2>Our Scrapbook</h2>
-  <p class="hint">Tap a photo frame to add your own picture (photos stay until you refresh; see script.js to keep them forever).</p>
-  <div id="polaroids" class="polaroids"></div>
-  <h3>Favorite moments</h3>
-  <div id="moments" class="notes"></div>
-  <h3>Inside jokes</h3>
-  <div id="jokes" class="notes"></div>
-  <button class="btn" data-go="garden">Back to the garden</button>
-</section>
-
-<!-- 6. FINAL SCREEN -->
-
-<!-- 6. FINAL SCREEN -->
-<section id="final" class="screen">
-  <div class="final">
-    <h2 style="--i:0">Hello to my girlies! ♡</h2>
-
-    <p style="--i:1">
-      I hope you appreciate this little something I made for all of you.
-      Honestly, I was running out of ideas on what to give you guys, so I
-      thought, why not create a little corner on the internet that we can
-      always come back to?
+  <!-- 2. GARDEN SCREEN -->
+  <section id="garden" class="screen">
+    <h2>Pick a flower ✿</h2>
+    <p class="hint">
+      Tap a flower to open its letter. Watch for butterflies and little sparkles…
     </p>
 
-    <p style="--i:2">
-      I made this website for everyone—for those days when you feel sad,
-      when you miss us, or when you simply need a little reminder of the
-      memories we've shared. You can always come here, read some messages
-      and quotes, and look back on our little moments together. I hope this
-      becomes a place where you can feel loved, remembered, and appreciated,
-      even when we're miles apart.
-    </p>
+    <div id="flowers" class="flowers"></div>
 
-    <p style="--i:3">
-      I know our schedules have been hectic, and it's been hard to find time
-      for each other, SA NGAYON. But I genuinely hope that someday, we'll
-      have more time to spend together, explore different places, travel
-      the world, and make even more memories. I can't wait for the day
-      when all those little plans finally happen.
-    </p>
+    <nav class="dock" aria-label="Garden navigation">
+      <button class="btn soft" data-go="scrapbook" type="button">
+        Our Scrapbook
+      </button>
+      <button class="btn soft" id="reminderBtn" type="button">
+        Little Reminder
+      </button>
+      <button class="btn" data-go="final" type="button">
+        The Final Note
+      </button>
+    </nav>
 
-    <p style="--i:4">
-      Thank you so much for everything—for the laughter, the stories,
-      the random moments, and simply for being part of my life. Always
-      remember that I'm here for you, even if I can't always be there
-      physically. You will always have me emotionally and spiritually,
-      through the good days and the difficult ones.
-    </p>
+    <div class="hill"></div>
+  </section>
 
-    <p style="--i:5">
-      I love you guys so, so much. I hope we keep this friendship until
-      our very last breath. No matter where life takes us or how busy
-      we get, I hope we never lose what we have. I wish nothing but
-      happiness, success, and beautiful things for each of you.
-      And please, never forget that I'm always proud of you, even
-      for the little things you don't give yourself enough credit for.
-    </p>
+  <!-- 3. LETTER MODAL -->
+  <div id="modal" class="modal" hidden>
+    <div id="envWrap" class="stage">
+      <button id="envelope" class="envelope" type="button" aria-label="Open the envelope">
+        <span class="env-back"></span>
+        <span class="env-paper"></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="seal">♥</span>
+      </button>
 
-    <p style="--i:6">
-      Here's to more memories, more spontaneous plans, more adventures,
-      and a lifetime of friendship. Until then, this little website
-      will always be here to remind you that you are loved.
-    </p>
-
-    <p style="--i:7">
-      I love you, my girlies. Always. ♡
-    </p>
-
-    <p class="sign" style="--i:8">
-      xoxo,<br>
-      chechie ♡
-    </p>
-
-    <div class="actions" style="--i:9">
-      <button class="btn soft" data-go="garden">
+      <p class="cap">Tap the envelope to open it</p>
+      <button class="btn soft js-close" type="button">
         Back to the garden
       </button>
-      <button class="btn" data-go="welcome">
-        Start over
-      </button>
     </div>
+
+    <article id="letter" class="letter" hidden>
+      <h3 id="lName"></h3>
+      <p id="l-msg"></p>
+      <p id="l-comp"></p>
+      <p id="l-thanks"></p>
+      <p id="sign" class="sign"></p>
+      <div id="gift" class="gift"></div>
+
+      <div class="actions">
+        <button class="btn soft" id="editBtn" type="button">
+          Edit this letter ✎
+        </button>
+        <button class="btn js-close" type="button">
+          Back to the garden
+        </button>
+      </div>
+    </article>
   </div>
 
-  <div class="hill"></div>
-</section>
+  <!-- 4. SCRAPBOOK SCREEN -->
+  <section id="scrapbook" class="screen paper">
+    <h2>Our Scrapbook</h2>
+    <p class="hint">
+      Tap a photo frame to add your own picture. Photos stay until you refresh;
+      see script.js to keep them permanently.
+    </p>
 
-<script src="script.js"></script>
+    <div id="polaroids" class="polaroids"></div>
+
+    <h3>Favorite moments</h3>
+    <div id="moments" class="notes"></div>
+
+    <h3>Inside jokes</h3>
+    <div id="jokes" class="notes"></div>
+
+    <button class="btn" data-go="garden" type="button">
+      Back to the garden
+    </button>
+  </section>
+
+  <!-- 5. FINAL NOTE SCREEN -->
+  <section id="final" class="screen">
+    <div class="final">
+      <h2 style="--i:0">Hello to my girlies! ♡</h2>
+
+      <p style="--i:1">
+        I hope you appreciate this little something I made for all of you.
+        Honestly, I was running out of ideas on what to give you guys, so I
+        thought, why not create a little corner on the internet that we can
+        always come back to?
+      </p>
+
+      <p style="--i:2">
+        I made this website for everyone—for those days when you feel sad,
+        when you miss us, or when you simply need a little reminder of the
+        memories we've shared. You can always come here, read some messages
+        and quotes, and look back on our little moments together. I hope this
+        becomes a place where you can feel loved, remembered, and appreciated,
+        even when we're miles apart.
+      </p>
+
+      <p style="--i:3">
+        I know our schedules have been hectic, and it's been hard to find time
+        for each other, especially now. But I genuinely hope that someday,
+        we'll have more time to spend together, explore different places,
+        travel the world, and make even more memories. I can't wait for the
+        day when all those little plans finally happen.
+      </p>
+
+      <p style="--i:4">
+        Thank you so much for everything—for the laughter, the stories,
+        the random moments, and simply for being part of my life. Always
+        remember that I'm here for you, even if I can't always be there
+        physically. You will always have me emotionally and spiritually,
+        through the good days and the difficult ones.
+      </p>
+
+      <p style="--i:5">
+        I love you guys so, so much. I hope we keep this friendship until
+        our very last breath. No matter where life takes us or how busy
+        we get, I hope we never lose what we have. I wish nothing but
+        happiness, success, and beautiful things for each of you.
+        And please, never forget that I'm always proud of you, even
+        for the little things you don't give yourself enough credit for.
+      </p>
+
+      <p style="--i:6">
+        Here's to more memories, more spontaneous plans, more adventures,
+        and a lifetime of friendship. Until then, this little website
+        will always be here to remind you that you are loved.
+      </p>
+
+      <p style="--i:7">
+        I love you, my girlies. Always. ♡
+      </p>
+
+      <p class="sign" style="--i:8">
+        xoxo,<br>
+        chechie ♡
+      </p>
+
+      <div class="actions" style="--i:9">
+        <button class="btn soft" data-go="garden" type="button">
+          Back to the garden
+        </button>
+        <button class="btn" data-go="welcome" type="button">
+          Start over
+        </button>
+      </div>
+    </div>
+
+    <div class="hill"></div>
+  </section>
+
+  <script src="script.js"></script>
 </body>
 </html>
