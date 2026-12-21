@@ -1,16 +1,19 @@
 
-/* =========================================
+/* ==========================================================
    THE LITTLE GARDEN OF US
-   Main JavaScript
-========================================= */
+   script.js
+   ========================================================== */
 
 
-/* 1. FRIENDS AND LETTERS */
+/* ==========================================================
+   1. EDIT ME — ALL THE WORDS LIVE HERE
+   ========================================================== */
 
-const SIGN = "With love, Chechie ♡";
+const SIGN = "With love, Chelsea ♡";
+
+// FRIENDS AND THEIR LETTERS
 
 const FRIENDS = [
-
     {
         name: "Ayanna",
         flower: "sunflower",
@@ -95,11 +98,10 @@ const FRIENDS = [
             text: `Wherever life takes us, I promise to keep making time for you. Always. 💙`
         }
     }
-
 ];
 
 
-/* 2. SECRET MESSAGES AND REMINDERS */
+// SECRET MESSAGES INSIDE THE BUTTERFLIES
 
 const BUTTERFLIES = [
     "Secret #1: Every one of you is someone I'd choose again.",
@@ -108,6 +110,9 @@ const BUTTERFLIES = [
     "Secret #4: Somewhere, I'm proud of each of you right now."
 ];
 
+
+// HIDDEN QUOTES BEHIND THE SPARKLES
+
 const QUOTES = [
     "A friend is someone who knows all about you and loves you anyway.",
     "Good friends are like stars: you don't always see them, but you know they're there.",
@@ -115,6 +120,9 @@ const QUOTES = [
     "Friends are the flowers that bloom in the garden of life.",
     "Home is wherever my people are."
 ];
+
+
+// LITTLE REMINDER BUTTON MESSAGES
 
 const REMINDERS = [
     "You are doing better than you think. 🌷",
@@ -126,10 +134,11 @@ const REMINDERS = [
 ];
 
 
-/* 3. SCRAPBOOK CONTENT */
+// SCRAPBOOK MEMORIES
+
+// Add a photo using: photo: "photos/our-trip.jpg"
 
 const MEMORIES = [
-
     {
         caption: "The day we couldn't stop laughing",
         text: "Replace me with a real memory: where were we, and what was so funny?",
@@ -153,7 +162,6 @@ const MEMORIES = [
         text: "A normal day that turned into a favorite one.",
         photo: ""
     }
-
 ];
 
 const MOMENTS = [
@@ -169,15 +177,15 @@ const JOKES = [
 ];
 
 
-/* 4. HELPER FUNCTIONS */
+/* ==========================================================
+   2. HELPERS
+   ========================================================== */
 
-const $ = selector => document.querySelector(selector);
+const $ = s => document.querySelector(s);
 
-const rand = (min, max) =>
-    Math.random() * (max - min) + min;
+const rand = (a, b) => Math.random() * (b - a) + a;
 
-const pick = array =>
-    array[Math.floor(Math.random() * array.length)];
+const pick = a => a[Math.floor(Math.random() * a.length)];
 
 const COLORS = [
     "#f7c6d9",
@@ -188,122 +196,114 @@ const COLORS = [
 ];
 
 
-/* 5. SCREEN NAVIGATION */
+// SWITCH SCREENS
 
 function show(id) {
-
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.toggle("active", screen.id === id);
+    document.querySelectorAll(".screen").forEach(s => {
+        s.classList.toggle("active", s.id === id);
     });
 
     window.scrollTo(0, 0);
-
 }
 
 
-/* 6. TOAST NOTIFICATIONS */
+// TOAST MESSAGE
 
 let toastTimer;
 
-function toast(message, duration = 4500) {
+function toast(text, ms = 4500) {
+    const t = $("#toast");
 
-    const element = $("#toast");
-
-    element.textContent = message;
-    element.classList.add("on");
+    t.textContent = text;
+    t.classList.add("on");
 
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
-        element.classList.remove("on");
-    }, duration);
-
+        t.classList.remove("on");
+    }, ms);
 }
 
 
-/* 7. FLOATING HEARTS */
+// FLOATING HEARTS AND FLOWERS
 
-function floaty(character, x, y) {
+function floaty(ch, x, y) {
+    const s = document.createElement("span");
 
-    const element = document.createElement("span");
+    s.className = "heart";
+    s.textContent = ch;
 
-    element.className = "heart";
-    element.textContent = character;
-
-    element.style.cssText = `
+    s.style.cssText = `
         left: ${x}px;
         top: ${y}px;
         color: ${pick(["#e56b9a", "#b08be0", "#7fb8e6"])};
     `;
 
-    document.body.appendChild(element);
+    document.body.appendChild(s);
 
-    setTimeout(() => element.remove(), 2800);
-
+    setTimeout(() => s.remove(), 2800);
 }
 
-function burst(x, y, amount = 12) {
 
-    for (let i = 0; i < amount; i++) {
+// ANIMATION BURST
 
+function burst(x, y, n = 12) {
+    for (let i = 0; i < n; i++) {
         setTimeout(() => {
-
             floaty(
                 pick(["♡", "✿", "✦", "❀"]),
                 x + rand(-70, 70),
                 y + rand(-30, 30)
             );
-
         }, i * 45);
-
     }
-
 }
 
 
-/* 8. FALLING PETALS */
+// FALLING PETALS
 
 function petal() {
+    const p = document.createElement("i");
+    const s = rand(8, 15);
 
-    const element = document.createElement("i");
+    p.className = "petal";
 
-    const size = rand(8, 15);
-
-    element.className = "petal";
-
-    element.style.cssText = `
+    p.style.cssText = `
         left: ${rand(0, 100)}vw;
-        width: ${size}px;
-        height: ${size * 1.3}px;
+        width: ${s}px;
+        height: ${s * 1.3}px;
         background: ${pick(COLORS)};
         animation-duration: ${rand(9, 16)}s;
         --dx: ${rand(-15, 15)}vw;
     `;
 
-    $("#petals").appendChild(element);
+    $("#petals").appendChild(p);
 
-    setTimeout(() => element.remove(), 17000);
-
+    setTimeout(() => p.remove(), 17000);
 }
+
+
+// AUTOMATIC PETALS AND FLOATING HEARTS
 
 setInterval(petal, 900);
 
 setInterval(() => {
-
     if ($("#garden").classList.contains("active")) {
-
         floaty(
             "♡",
-            rand(20, window.innerWidth - 20),
-            window.innerHeight - 70
+            rand(20, innerWidth - 20),
+            innerHeight - 70
         );
-
     }
-
 }, 2500);
 
 
-/* 9. FLOWER SVG DESIGNS */
+/* ==========================================================
+   3. THE FLOWERS
+   DRAWN AS SVG SO THEY STAY CRISP
+   ========================================================== */
+
+// FLOWER STEM
 
 const stem = () => `
     <path
@@ -333,56 +333,61 @@ const stem = () => `
     />
 `;
 
-const ring = (count, cx, cy, offset, rx, ry, fill) => {
 
-    return Array.from({ length: count }, (_, i) => `
+// FLOWER PETALS
+
+const ring = (n, cx, cy, off, rx, ry, fill) =>
+    Array.from({ length: n }, (_, i) => `
         <ellipse
             cx="${cx}"
-            cy="${cy - offset}"
+            cy="${cy - off}"
             rx="${rx}"
             ry="${ry}"
             fill="${fill}"
-            transform="rotate(${i * 360 / count} ${cx} ${cy})"
+            transform="rotate(${i * 360 / n} ${cx} ${cy})"
         />
     `).join("");
 
-};
 
-const dot = (x, y, radius, fill) => `
+// FLOWER CENTER
+
+const dot = (x, y, r, f) => `
     <circle
         cx="${x}"
         cy="${y}"
-        r="${radius}"
-        fill="${fill}"
+        r="${r}"
+        fill="${f}"
     />
 `;
+
+
+// FORGET-ME-NOT FLOWER
 
 const bloom = (x, y) =>
     ring(5, x, y, 7, 4.6, 6, "#8ec5f0") +
     dot(x, y, 3, "#ffe27a");
 
 
-/* 10. FLOWER TYPES */
+// FLOWER DESIGNS
 
 const ART = {
 
     sunflower: () =>
-
         stem() +
-
-        `<g class="head spin">
+        `
+        <g class="head spin">
             ${ring(14, 50, 52, 24, 7, 16, "#ffd45c")}
             ${ring(14, 50, 52, 18, 6, 12, "#f6b93b")}
             ${dot(50, 52, 14, "#7a4a2b")}
             ${dot(50, 52, 8, "#4e2e1b")}
-        </g>`,
+        </g>
+        `,
+
 
     tulip: () =>
-
         stem() +
-
-        `<g class="head nod">
-
+        `
+        <g class="head nod">
             <path
                 d="M32 64C27 38 36 26 48 24C46 40 46 54 50 66Z"
                 fill="#f48fb1"
@@ -397,34 +402,28 @@ const ART = {
                 d="M39 64C37 42 45 32 50 26C55 32 63 42 61 64Z"
                 fill="#f9b4cd"
             />
+        </g>
+        `,
 
-        </g>`,
 
     daisy: () =>
-
         stem() +
-
-        `<g class="head pulse">
+        `
+        <g class="head pulse">
             ${ring(12, 50, 52, 22, 6, 15, "#ffffff")}
             ${dot(50, 52, 11, "#ffd54f")}
             ${dot(50, 52, 5, "#f2b632")}
-        </g>`,
+        </g>
+        `,
+
 
     lavender: () =>
-
         stem() +
-
-        `<g class="buds">
-
+        `
+        <g class="buds">
             ${Array.from({ length: 9 }, (_, i) => {
-
                 const y = 22 + i * 8;
-
-                const color = [
-                    "#b79ced",
-                    "#9d7fe0",
-                    "#cdb8f5"
-                ][i % 3];
+                const c = ["#b79ced", "#9d7fe0", "#cdb8f5"][i % 3];
 
                 return `
                     <ellipse
@@ -432,7 +431,7 @@ const ART = {
                         cy="${y}"
                         rx="5"
                         ry="8"
-                        fill="${color}"
+                        fill="${c}"
                         transform="rotate(-25 43 ${y})"
                     />
 
@@ -441,11 +440,10 @@ const ART = {
                         cy="${y + 4}"
                         rx="5"
                         ry="8"
-                        fill="${color}"
+                        fill="${c}"
                         transform="rotate(25 57 ${y + 4})"
                     />
                 `;
-
             }).join("")}
 
             <ellipse
@@ -455,14 +453,14 @@ const ART = {
                 ry="8"
                 fill="#9d7fe0"
             />
+        </g>
+        `,
 
-        </g>`,
 
     forgetmenot: () =>
-
         stem() +
-
-        `<path
+        `
+        <path
             d="M50 90C40 80 36 76 34 72M50 80C58 72 62 68 66 66"
             stroke="#86ad82"
             stroke-width="2.5"
@@ -475,158 +473,134 @@ const ART = {
             ${bloom(68, 64)}
             ${bloom(40, 30)}
             ${bloom(62, 36)}
-        </g>`
-
+        </g>
+        `
 };
 
 
-/* 11. GENERATE FLOWERS */
+// CREATE SVG FLOWER
 
-const svg = friend => `
+const svg = f => `
     <svg viewBox="0 0 100 165" aria-hidden="true">
-        ${ART[friend.flower]()}
+        ${ART[f.flower]()}
     </svg>
 `;
 
-$("#miniGarden").innerHTML = FRIENDS.map((friend, index) => `
 
-    <div
-        class="flower mini"
-        style="--d:${0.3 + index * 0.25}s">
+// DISPLAY MINI FLOWERS ON WELCOME SCREEN
 
-        ${svg(friend)}
-
+$("#miniGarden").innerHTML = FRIENDS.map((f, i) => `
+    <div class="flower mini" style="--d:${.3 + i * .25}s">
+        ${svg(f)}
     </div>
-
 `).join("");
 
 
-$("#flowers").innerHTML = FRIENDS.map((friend, index) => `
+// DISPLAY FLOWERS ON GARDEN SCREEN
 
+$("#flowers").innerHTML = FRIENDS.map((f, i) => `
     <button
         class="flower"
-        data-i="${index}"
-        style="--d:${0.2 + index * 0.2}s"
-        aria-label="Open ${friend.name}'s letter">
-
-        ${svg(friend)}
-
-        <span class="tag">
-            ${friend.name}
-        </span>
-
+        data-i="${i}"
+        style="--d:${.2 + i * .2}s"
+        aria-label="Open ${f.name}'s letter"
+    >
+        ${svg(f)}
+        <span class="tag">${f.name}</span>
     </button>
-
 `).join("");
 
 
-document.querySelectorAll("#flowers .flower").forEach(button => {
+// OPEN LETTER WHEN A FLOWER IS CLICKED
 
-    button.addEventListener("click", () => {
-        openLetter(Number(button.dataset.i));
-    });
-
+document.querySelectorAll("#flowers .flower").forEach(b => {
+    b.onclick = () => openLetter(+b.dataset.i);
 });
 
 
-/* 12. BUTTERFLIES AND SPARKLES */
+/* ==========================================================
+   4. GARDEN DECORATIONS
+   BUTTERFLIES AND SPARKLES
+   ========================================================== */
 
 function decorateGarden() {
+    const g = $("#garden");
 
-    const garden = $("#garden");
+    if (g.dataset.done) return;
 
-    if (garden.dataset.done) return;
+    g.dataset.done = 1;
 
-    garden.dataset.done = "1";
 
-    BUTTERFLIES.forEach((message, index) => {
+    // BUTTERFLIES
 
-        const butterfly = document.createElement("button");
+    BUTTERFLIES.forEach((m, i) => {
+        const b = document.createElement("button");
 
-        butterfly.className = "butterfly";
-        butterfly.textContent = "🦋";
+        b.className = "butterfly";
+        b.textContent = "🦋";
 
-        butterfly.setAttribute(
+        b.setAttribute(
             "aria-label",
             "A butterfly with a secret"
         );
 
-        butterfly.style.cssText = `
-            top: ${14 + index * 14}%;
-            animation-delay: ${-index * 6.5}s;
-            filter: hue-rotate(${index * 80}deg);
+        b.style.cssText = `
+            top: ${14 + i * 14}%;
+            animation-delay: ${-i * 6.5}s;
+            filter: hue-rotate(${i * 80}deg);
         `;
 
-        butterfly.addEventListener("click", event => {
+        b.onclick = e => {
+            toast("🦋 " + m, 5500);
+            burst(e.clientX, e.clientY, 8);
+        };
 
-            toast("🦋 " + message, 5500);
-
-            burst(
-                event.clientX,
-                event.clientY,
-                8
-            );
-
-        });
-
-        garden.appendChild(butterfly);
-
+        g.appendChild(b);
     });
 
 
-    QUOTES.forEach((quote, index) => {
+    // SPARKLES AND HIDDEN QUOTES
 
-        const sparkle = document.createElement("button");
+    QUOTES.forEach((q, i) => {
+        const s = document.createElement("button");
 
-        sparkle.className = "spark";
-        sparkle.textContent = "✦";
+        s.className = "spark";
+        s.textContent = "✦";
 
-        sparkle.setAttribute(
+        s.setAttribute(
             "aria-label",
             "A hidden quote"
         );
 
-        sparkle.style.cssText = `
+        s.style.cssText = `
             left: ${8 + rand(0, 80)}%;
             top: ${22 + rand(0, 22)}%;
-            animation-delay: ${index * 0.5}s;
+            animation-delay: ${i * .5}s;
         `;
 
-        sparkle.addEventListener("click", event => {
+        s.onclick = e => {
+            toast("✦ " + q, 6000);
+            burst(e.clientX, e.clientY, 6);
+        };
 
-            toast("✦ " + quote, 6000);
-
-            burst(
-                event.clientX,
-                event.clientY,
-                6
-            );
-
-        });
-
-        garden.appendChild(sparkle);
-
+        g.appendChild(s);
     });
-
 }
 
 
-$("#garden").addEventListener("pointerdown", event => {
+// CLICKING THE GARDEN CREATES SPARKLES
 
-    if (!event.target.closest("button")) {
-
-        burst(
-            event.clientX,
-            event.clientY,
-            6
-        );
-
+$("#garden").addEventListener("pointerdown", e => {
+    if (!e.target.closest("button")) {
+        burst(e.clientX, e.clientY, 6);
     }
-
 });
 
 
-/* 13. LETTER SYSTEM */
+/* ==========================================================
+   5. LETTERS
+   ENVELOPE → LETTER → GIFT BOX → EDIT/SAVE
+   ========================================================== */
 
 let cur = 0;
 let editing = false;
@@ -640,137 +614,96 @@ const FIELDS = [
 ];
 
 
-function stored(index, value) {
+// SAVE AND LOAD LETTER EDITS
 
+function stored(i, val) {
     try {
-
-        const key = "gardenLetter" + index;
-
-        if (value !== undefined) {
-
-            localStorage.setItem(
-                key,
-                JSON.stringify(value)
+        return val
+            ? localStorage.setItem(
+                "gardenLetter" + i,
+                JSON.stringify(val)
+            )
+            : JSON.parse(
+                localStorage.getItem("gardenLetter" + i)
             );
 
-            return value;
-
-        }
-
-        return JSON.parse(
-            localStorage.getItem(key)
-        );
-
-    } catch (error) {
-
-        console.error("Storage error:", error);
-
+    } catch (e) {
         return null;
-
     }
-
 }
 
 
-/* EDIT LETTERS */
+// EDIT LETTER CONTENT
 
-function setEdit(enabled) {
+function setEdit(on) {
+    editing = on;
 
-    editing = enabled;
-
-    FIELDS.forEach(field => {
-
-        $("#l-" + field).contentEditable = String(enabled);
-
+    FIELDS.forEach(k => {
+        $("#l-" + k).contentEditable = on;
     });
 
-    $("#editBtn").textContent = enabled
+    $("#editBtn").textContent = on
         ? "Save letter ✓"
         : "Edit this letter ✎";
-
 }
 
 
-/* 14. GIFT BOX */
+// RESET GIFT BOX
 
 function resetGift() {
-
     $("#gift").innerHTML = `
-
         <button
             class="giftbtn"
             id="giftBtn"
-            type="button"
-            aria-label="Open your surprise gift">
-
+            aria-label="Open your surprise gift"
+        >
             🎁
-
         </button>
 
         <p class="small">
             Tap for your surprise
         </p>
-
     `;
 
 
-    $("#giftBtn").onclick = event => {
+    // OPEN GIFT
 
-        const button = event.currentTarget;
+    $("#giftBtn").onclick = e => {
+        const b = e.currentTarget;
 
-        button.classList.add("shake");
+        b.classList.add("shake");
 
         setTimeout(() => {
-
-            const rect = button.getBoundingClientRect();
-
-            const gift = FRIENDS[cur].gift;
+            const r = b.getBoundingClientRect();
+            const g = FRIENDS[cur].gift;
 
             burst(
-                rect.x + rect.width / 2,
-                rect.y,
+                r.x + r.width / 2,
+                r.y,
                 18
             );
 
             $("#gift").innerHTML = `
-
                 <div class="reveal">
-
-                    <h4>${gift.title}</h4>
-
-                    <p>${gift.text}</p>
-
+                    <h4>${g.title}</h4>
+                    <p>${g.text}</p>
                 </div>
-
             `;
 
         }, 700);
-
     };
-
 }
 
 
-/* 15. OPEN A FRIEND'S LETTER */
+// OPEN A FRIEND'S LETTER
 
-function openLetter(index) {
+function openLetter(i) {
+    cur = i;
 
-    cur = index;
+    const f = FRIENDS[i];
+    const t = { ...f, ...(stored(i) || {}) };
 
-    const friend = FRIENDS[index];
-
-    const saved = stored(index) || {};
-
-    const letter = {
-        ...friend,
-        ...saved
-    };
-
-    $("#modal").style.setProperty(
-        "--c",
-        friend.color
-    );
-
+    $("#modal").style.setProperty("--c", f.color);
     $("#modal").hidden = false;
 
     $("#envelope").className = "envelope";
@@ -778,34 +711,28 @@ function openLetter(index) {
     $("#envWrap").hidden = false;
     $("#letter").hidden = true;
 
-    $("#lName").textContent = `Dear ${friend.name},`;
+    $("#lName").textContent = `Dear ${f.name},`;
 
-    FIELDS.forEach(field => {
-
-        $("#l-" + field).textContent = letter[field];
-
+    FIELDS.forEach(k => {
+        $("#l-" + k).textContent = t[k];
     });
 
     $("#sign").textContent = SIGN;
 
     resetGift();
-
     setEdit(false);
 
     $("#envelope").focus();
-
 }
 
 
-/* 16. ENVELOPE ANIMATION */
+// ENVELOPE OPENING ANIMATION
 
-$("#envelope").addEventListener("click", () => {
+$("#envelope").onclick = () => {
 
     $("#envelope").classList.add("open");
 
     setTimeout(() => {
-
-        if ($("#modal").hidden) return;
 
         $("#envWrap").hidden = true;
         $("#letter").hidden = false;
@@ -813,197 +740,178 @@ $("#envelope").addEventListener("click", () => {
         $("#letter").scrollTop = 0;
 
         burst(
-            window.innerWidth / 2,
-            window.innerHeight / 2,
+            innerWidth / 2,
+            innerHeight / 2,
             10
         );
 
     }, 1300);
+};
 
-});
 
+// EDIT AND SAVE LETTER
 
-/* 17. SAVE EDITED LETTERS */
-
-$("#editBtn").addEventListener("click", () => {
+$("#editBtn").onclick = () => {
 
     if (editing) {
 
-        const updated = Object.fromEntries(
-
-            FIELDS.map(field => [
-
-                field,
-
-                $("#l-" + field).textContent.trim()
-
-            ])
-
+        stored(
+            cur,
+            Object.fromEntries(
+                FIELDS.map(k => [
+                    k,
+                    $("#l-" + k).textContent.trim()
+                ])
+            )
         );
 
-        stored(cur, updated);
-
         toast("Letter saved ♡", 2500);
-
     }
 
     setEdit(!editing);
+};
 
-});
 
-
-/* 18. CLOSE LETTER */
+// CLOSE LETTER
 
 function closeLetter() {
-
     $("#modal").hidden = true;
 
     visited.add(cur);
 
     if (visited.size === FRIENDS.length) {
-
         visited.add("done");
 
         toast(
             "You opened every letter ♡ The final note is waiting for you…",
             6500
         );
-
     }
-
 }
 
 
-document.querySelectorAll(".js-close").forEach(button => {
+// BACK BUTTONS
 
-    button.addEventListener("click", closeLetter);
-
+document.querySelectorAll(".js-close").forEach(b => {
+    b.onclick = closeLetter;
 });
 
 
-$("#modal").addEventListener("pointerdown", event => {
+// CLICK OUTSIDE MODAL TO CLOSE
 
-    if (event.target.id === "modal") {
-
+$("#modal").addEventListener("pointerdown", e => {
+    if (e.target.id === "modal") {
         closeLetter();
-
     }
-
 });
 
 
-document.addEventListener("keydown", event => {
+// ESCAPE KEY TO CLOSE MODAL
 
-    if (
-        event.key === "Escape" &&
-        !$("#modal").hidden
-    ) {
-
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !$("#modal").hidden) {
         closeLetter();
-
     }
-
 });
 
 
-/* 19. SCRAPBOOK */
+/* ==========================================================
+   6. SCRAPBOOK
+   ========================================================== */
 
-$("#polaroids").innerHTML = MEMORIES.map((memory, index) => `
 
+// CREATE POLAROID PHOTO FRAMES
+
+$("#polaroids").innerHTML = MEMORIES.map((m, i) => `
     <figure
         class="polaroid"
-        style="--r:${[-3, 2, -2, 3][index % 4]}deg">
+        style="--r:${[-3, 2, -2, 3][i % 4]}deg"
+    >
 
         <label
             class="photo"
-            ${memory.photo
-                ? `style="background-image:url('${memory.photo}')"`
-                : ""}>
+            ${m.photo ? `style="background-image:url('${m.photo}')"` : ""}
+        >
 
-            <input
-                type="file"
-                accept="image/*">
+            <input type="file" accept="image/*">
 
             <span>
-                ${memory.photo ? "" : "＋ Add a photo"}
+                ${m.photo ? "" : "＋ Add a photo"}
             </span>
 
         </label>
 
         <figcaption>
-            ${memory.caption}
+            ${m.caption}
         </figcaption>
 
         <p>
-            ${memory.text}
+            ${m.text}
         </p>
 
     </figure>
-
 `).join("");
 
 
-/* PHOTO UPLOAD */
+// DISPLAY SELECTED PHOTOS
 
-document.querySelectorAll(".photo input").forEach(input => {
+document.querySelectorAll(".photo input").forEach(inp => {
 
-    input.addEventListener("change", () => {
+    inp.onchange = () => {
 
-        const file = input.files[0];
+        const file = inp.files[0];
 
         if (!file) return;
 
-        const label = input.parentElement;
+        const label = inp.parentElement;
 
         label.style.backgroundImage =
             `url('${URL.createObjectURL(file)}')`;
 
         label.querySelector("span").textContent = "";
-
-    });
+    };
 
 });
 
 
-/* 20. SCRAPBOOK NOTES */
+// CREATE SCRAPBOOK NOTES
 
-const notes = array => {
+const notes = arr => arr.map(t => `
+    <div
+        class="note"
+        style="--r:${rand(-3, 3).toFixed(1)}deg"
+    >
+        ${t}
+    </div>
+`).join("");
 
-    return array.map(text => `
 
-        <div
-            class="note"
-            style="--r:${rand(-3, 3).toFixed(1)}deg">
-
-            ${text}
-
-        </div>
-
-    `).join("");
-
-};
+// DISPLAY FAVORITE MOMENTS AND INSIDE JOKES
 
 $("#moments").innerHTML = notes(MOMENTS);
 
 $("#jokes").innerHTML = notes(JOKES);
 
 
-/* 21. NAVIGATION BUTTONS */
+/* ==========================================================
+   7. NAVIGATION & BUTTONS
+   ========================================================== */
 
-document.querySelectorAll("[data-go]").forEach(button => {
 
-    button.addEventListener("click", () => {
+// NAVIGATION BETWEEN SCREENS
 
-        show(button.dataset.go);
+document.querySelectorAll("[data-go]").forEach(b => {
 
-    });
+    b.onclick = () => {
+        show(b.dataset.go);
+    };
 
 });
 
 
-/* 22. WELCOME BUTTON */
+// ENTER THE GARDEN
 
-$("#enterBtn").addEventListener("click", () => {
+$("#enterBtn").onclick = () => {
 
     show("garden");
 
@@ -1013,27 +921,34 @@ $("#enterBtn").addEventListener("click", () => {
         toggleMusic();
     }
 
-});
+};
 
 
-/* 23. LITTLE REMINDER BUTTON */
+// LITTLE REMINDER BUTTON
 
-$("#reminderBtn").addEventListener("click", event => {
+$("#reminderBtn").onclick = e => {
 
-    toast(
-        "💌 " + pick(REMINDERS)
-    );
+    toast("💌 " + pick(REMINDERS));
 
     burst(
-        event.clientX,
-        event.clientY,
+        e.clientX,
+        e.clientY,
         8
     );
 
-});
+};
 
 
-/* 24. BACKGROUND MUSIC */
+/* ==========================================================
+   8. MUSIC
+   SOFT, DREAMY NOTES GENERATED IN THE BROWSER
+   NO AUDIO FILE NEEDED
+   ========================================================== */
+
+// To use your own song instead, add:
+// <audio id="song" src="song.mp3" loop></audio>
+// to index.html and call song.play() / song.pause()
+// inside toggleMusic().
 
 let ac;
 let master;
@@ -1051,143 +966,144 @@ const SCALE = [
 ];
 
 
+// SET UP AUDIO
+
 function setupAudio() {
 
-    const AudioContext =
+    ac = new (
         window.AudioContext ||
-        window.webkitAudioContext;
-
-    if (!AudioContext) {
-
-        throw new Error("Audio is not supported.");
-
-    }
-
-    ac = new AudioContext();
+        window.webkitAudioContext
+    )();
 
     master = ac.createGain();
 
-    master.gain.value = 0.25;
+    master.gain.value = .7;
 
     master.connect(ac.destination);
 
+
+    // DREAMY ECHO
+
+    const delay = ac.createDelay();
+
+    delay.delayTime.value = .45;
+
+    const fb = ac.createGain();
+
+    fb.gain.value = .45;
+
+    master.connect(delay);
+
+    delay.connect(fb);
+
+    fb.connect(delay);
+
+    delay.connect(ac.destination);
 }
 
+
+// GENERATE A MUSICAL NOTE
 
 function note() {
 
-    if (!ac || !musicOn) return;
+    const o = ac.createOscillator();
+    const g = ac.createGain();
 
-    const oscillator = ac.createOscillator();
+    const t = ac.currentTime;
 
-    const gain = ac.createGain();
+    o.type = "sine";
 
-    const time = ac.currentTime;
+    o.frequency.value =
+        pick(SCALE) * (Math.random() < .3 ? .5 : 1);
 
-    oscillator.type = "sine";
 
-    oscillator.frequency.value =
-        pick(SCALE) * (Math.random() < 0.3 ? 0.5 : 1);
+    // NOTE VOLUME AND FADE
 
-    gain.gain.setValueAtTime(0, time);
+    g.gain.setValueAtTime(0, t);
 
-    gain.gain.linearRampToValueAtTime(
-        0.06,
-        time + 0.4
+    g.gain.linearRampToValueAtTime(.07, t + .4);
+
+    g.gain.exponentialRampToValueAtTime(
+        .0001,
+        t + 3.4
     );
 
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        time + 3.4
-    );
 
-    oscillator.connect(gain);
+    // CONNECT AUDIO
 
-    gain.connect(master);
+    o.connect(g);
 
-    oscillator.start(time);
+    g.connect(master);
 
-    oscillator.stop(time + 3.5);
+    o.start(t);
 
+    o.stop(t + 3.5);
 }
 
 
-async function toggleMusic() {
+// TURN MUSIC ON OR OFF
 
-    try {
+function toggleMusic() {
 
-        if (!ac) {
+    if (!ac) {
 
+        try {
             setupAudio();
 
+        } catch (e) {
+
+            toast("Music isn't supported in this browser.");
+
+            return;
         }
+    }
 
-        if (ac.state === "suspended") {
 
-            await ac.resume();
+    musicOn = !musicOn;
 
-        }
 
-        musicOn = !musicOn;
+    if (musicOn) {
 
-        if (musicOn) {
+        ac.resume();
+
+        note();
+
+        musicTimer = setInterval(() => {
 
             note();
 
-            musicTimer = setInterval(() => {
+            if (Math.random() < .35) {
+                setTimeout(note, 400);
+            }
 
-                note();
+        }, 1300);
 
-                if (Math.random() < 0.35) {
+    } else {
 
-                    setTimeout(note, 400);
-
-                }
-
-            }, 1300);
-
-        } else {
-
-            clearInterval(musicTimer);
-
-        }
-
-        $("#musicBtn").classList.toggle(
-            "off",
-            !musicOn
-        );
-
-        $("#musicBtn").setAttribute(
-            "aria-pressed",
-            String(musicOn)
-        );
-
-    } catch (error) {
-
-        console.error("Music error:", error);
-
-        toast(
-            "Music could not be played in this browser."
-        );
-
+        clearInterval(musicTimer);
     }
+
+
+    // UPDATE MUSIC BUTTON
+
+    $("#musicBtn").classList.toggle(
+        "off",
+        !musicOn
+    );
+
+    $("#musicBtn").setAttribute(
+        "aria-pressed",
+        musicOn
+    );
 
 }
 
 
-/* MUSIC BUTTON */
+// MUSIC BUTTON CLICK EVENT
 
-$("#musicBtn").addEventListener(
-    "click",
-    toggleMusic
-);
+$("#musicBtn").onclick = toggleMusic;
 
 
-/* INITIAL MUSIC STATE */
+// INITIAL MUSIC BUTTON STATE
 
 $("#musicBtn").classList.add("off");
-
-$("#musicBtn").setAttribute(
-    "aria-pressed",
-    "false"
-);
