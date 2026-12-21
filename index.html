@@ -2,38 +2,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>The Little Garden of Us</title>
 
-    <!-- Google Fonts -->
+    <!-- Handwritten and readable fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap"
+        rel="stylesheet"
+    >
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <div id="petals" aria-hidden="true"></div>
 
-    <!-- MUSIC BUTTON -->
     <button
         id="musicBtn"
-        class="round off"
-        type="button"
+        class="round"
+        aria-pressed="false"
         aria-label="Turn music on or off"
-        aria-pressed="false">
-        ♪
-    </button>
+        type="button"
+    >♪</button>
 
     <div id="toast" role="status" aria-live="polite"></div>
 
-    <!-- WELCOME SCREEN -->
+
+    <!-- 1. WELCOME SCREEN -->
     <section id="welcome" class="screen active">
 
         <h1>The Little Garden of Us</h1>
@@ -53,7 +53,7 @@
     </section>
 
 
-    <!-- GARDEN SCREEN -->
+    <!-- 2. GARDEN SCREEN -->
     <section id="garden" class="screen">
 
         <h2>Pick a flower ✿</h2>
@@ -85,7 +85,7 @@
     </section>
 
 
-    <!-- LETTER MODAL -->
+    <!-- 3. LETTER MODAL -->
     <div id="modal" class="modal" hidden>
 
         <div id="envWrap" class="stage">
@@ -94,14 +94,13 @@
                 id="envelope"
                 class="envelope"
                 type="button"
-                aria-label="Open the envelope">
-
+                aria-label="Open the envelope"
+            >
                 <span class="env-back"></span>
                 <span class="env-paper"></span>
                 <span class="env-front"></span>
                 <span class="env-flap"></span>
                 <span class="seal">♥</span>
-
             </button>
 
             <p class="cap">
@@ -115,7 +114,6 @@
         </div>
 
 
-        <!-- LETTER CONTENT -->
         <article id="letter" class="letter" hidden>
 
             <h3 id="lName"></h3>
@@ -145,23 +143,22 @@
     </div>
 
 
-    <!-- SCRAPBOOK SCREEN -->
+    <!-- 4. SCRAPBOOK SCREEN -->
     <section id="scrapbook" class="screen paper">
 
         <h2>Our Scrapbook</h2>
 
         <p class="hint">
-            Tap a photo frame to add your own picture. Photos stay until you refresh.
+            Tap a photo frame to add your own picture. Photos stay until you refresh;
+            see script.js to keep them permanently.
         </p>
 
         <div id="polaroids" class="polaroids"></div>
 
         <h3>Favorite moments</h3>
-
         <div id="moments" class="notes"></div>
 
         <h3>Inside jokes</h3>
-
         <div id="jokes" class="notes"></div>
 
         <button class="btn" data-go="garden" type="button">
@@ -171,12 +168,14 @@
     </section>
 
 
-    <!-- FINAL NOTE SCREEN -->
+    <!-- 5. FINAL NOTE SCREEN -->
     <section id="final" class="screen">
 
         <div class="final">
 
-            <h2 style="--i:0">Hello to my girlies! ♡</h2>
+            <h2 style="--i:0">
+                Hello to my girlies! ♡
+            </h2>
 
             <p style="--i:1">
                 I hope you appreciate this little something I made for all of you.
@@ -254,7 +253,7 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="./script.js" defer></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
