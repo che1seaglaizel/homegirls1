@@ -4,35 +4,96 @@
    1. EDIT ME — all the words live here. Change anything in
    quotes/backticks and save. (Keep the commas and brackets!)
    ========================================================== */
-const SIGN = "With love, Chechie ♡";   // sign-off at the bottom of every letter
+const SIGN = "With love, Chelsea ♡";   // sign-off at the bottom of every letter
+
 
 const FRIENDS = [
-  { name: "Ayanna", flower: "sunflower", color: "#f6d56b",
-    msg:    `You walk into every room like sunshine, and somehow everyone turns toward you. I don't think you know how much warmth you carry around. Thank you for being my brightest morning.`,
-    comp:   `You have a laugh that fixes bad days and a heart far bigger than you let on.`,
-    thanks: `Thank you for staying, for cheering the loudest, and for reminding me to look up.`,
-    gift: { title: "Your Sunshine Coupon", text: `Good for one free "I need to rant about everything" session, redeemable any time, no notice needed. ☀` } },
-  { name: "Lizzie", flower: "tulip", color: "#f7b3cf",
-    msg:    `Some people are soft and strong at the same time, and that's you, Lizzie. You make ordinary days feel gentle and hard days feel survivable.`,
-    comp:   `Your kindness is quiet, but it's never missed. Also, your taste in everything is perfect.`,
-    thanks: `Thank you for listening like you have nowhere else to be. I never feel rushed with you.`,
-    gift: { title: "A Pocket of Calm", text: `Whenever things get loud, breathe in for four, out for six, and remember someone is always cheering for you. 🌷` } },
-  { name: "Chin", flower: "daisy", color: "#fff3c4",
-    msg:    `You're simple joy, Chin: the kind that makes people smile without knowing why. Being around you feels like a picnic on a perfect afternoon.`,
-    comp:   `You're honest, funny, and endlessly easy to love. You make everyone feel they belong.`,
-    thanks: `Thank you for every silly moment, every random message, and for always being exactly you.`,
-    gift: { title: "Daisy Chain Wish", text: `Make a wish today, big or small. I'm already hoping it comes true. 🌼` } },
-  { name: "Mikay", flower: "lavender", color: "#cdb8f5",
-    msg:    `You bring calm to every kind of chaos, Mikay. Around you my shoulders drop and I remember to breathe. You're who I'd pick for late-night talks and slow walks.`,
-    comp:   `You're wise beyond your years, and your advice always lands right where it's needed.`,
-    thanks: `Thank you for being a safe place. It means more than I know how to say.`,
-    gift: { title: "A Lavender Night", text: `Tonight, do something slow just for you: a warm drink, a soft song, an early sleep. You've earned the rest. 💜` } },
-  { name: "Shaina", flower: "forgetmenot", color: "#a9d4f5",
-    msg:    `Forget-me-nots are tiny but unforgettable, and that's exactly you, Shaina. Even when we're far apart, you're never out of my thoughts.`,
-    comp:   `You're loyal, thoughtful, and always the first to remember the little things that matter.`,
-    thanks: `Thank you for loving so carefully and for never letting a friendship fade.`,
-    gift: { title: "A Promise", text: `Wherever life takes us, I promise to keep making time for you. Always. 💙` } }
+  {
+    name: "Ayanna",
+    flower: "sunflower",
+    color: "#f6d56b",
+
+    msg: `You walk into every room like sunshine, and somehow everyone turns toward you. I don't think you fully realize how much warmth and happiness you bring into the lives of the people around you, especially mine. You're more than just my best friend; you're someone who knows every little piece of me, even the parts I don't always know how to explain.`,
+
+    comp: `You've seen so many versions of me, through all the laughter, breakdowns, random thoughts, little victories, and everything in between, and somehow, you've always made me feel understood. Your laugh has a way of fixing bad days, and your heart is so much bigger than you let on. I hope you give yourself the same love and understanding you so effortlessly give to others. Never dim your light just because life gets difficult, and never feel like you have to have everything figured out.`,
+
+    thanks: `Keep growing, exploring, making memories, and becoming everything you've ever dreamed of. No matter where life takes us or how much things change, I hope you know you'll always have someone rooting for you just as loudly as you root for everyone else. Thank you for staying, for knowing me beyond words, and for being my brightest morning. I'm forever grateful that out of all the people in this world, I get to call you my best friend. ♡`,
+
+    gift: {
+      title: "Your Sunshine Coupon",
+      text: `Good for one free "I need to rant about everything" session, redeemable any time, no notice needed. ☀`
+    }
+  },
+
+  {
+    name: "Lizzie",
+    flower: "tulip",
+    color: "#f7b3cf",
+
+    msg: `Some people are soft and strong at the same time, and that's you, Lizzie. You have this beautiful way of making ordinary days feel gentle and hard days feel a little more survivable. You're our very own queen, always ready for pageantry, spontaneous side quests, and whatever new adventure comes our way.`,
+
+    comp: `I admire how you make room for so many things and how you never seem to run out of things to explore. But please, don't put too much pressure on yourself to figure everything out or keep up with everything life throws at you. You don't always have to be productive, achieve something, or be everywhere all at once. Take your time, enjoy the little things, say yes to new adventures, and don't forget to give yourself a proper rest, too.`,
+
+    thanks: `Life isn't just about reaching the next milestone; it's also about enjoying the journey along the way. Your kindness, your presence, and even your perfectly curated taste in everything make you such a wonderful person to have around. Thank you for listening like you have nowhere else to be and for making people feel like they have all the time in the world. Keep being our queen, Lizzie, but remember that even queens deserve to put their crowns down, take a break, and simply enjoy being themselves. ♡`,
+
+    gift: {
+      title: "A Pocket of Calm",
+      text: `Whenever things get loud, breathe in for four, out for six, and remember someone is always cheering for you. 🌷`
+    }
+  },
+
+  {
+    name: "Chin",
+    flower: "daisy",
+    color: "#fff3c4",
+
+    msg: `You're simple joy, Chin—the kind that makes people smile without even knowing why. Being around you feels like a picnic on a perfect afternoon: light, warm, and full of little moments worth remembering. You're honest, funny, and endlessly easy to love. You have this wonderful way of making everyone feel welcome and reminding them that they belong.`,
+
+    comp: `I hope you never underestimate how much happiness you bring just by being yourself. Even on days when you don't feel your best, remember that you are just as deserving of the joy you give to everyone else. You don't have to be the happiest person in the room all the time to be someone worth appreciating. Your presence alone is already something special.`,
+
+    thanks: `Thank you for every silly moment, every random message, and all the laughter you bring into our lives. Never lose that little spark that makes you, you. Keep finding reasons to laugh, making ordinary days memorable, and spreading happiness wherever you go. The world is a little brighter with you in it. ♡`,
+
+    gift: {
+      title: "Daisy Chain Wish",
+      text: `Make a wish today, big or small. I'm already hoping it comes true. 🌼`
+    }
+  },
+
+  {
+    name: "Mikay",
+    flower: "lavender",
+    color: "#cdb8f5",
+
+    msg: `Mikay, you bring so much warmth and calm to the people around you, and I hope you never forget that you deserve the same kindness and comfort you always give to others. I know things might feel heavy right now, but please remember that you don't have to figure everything out all at once. Take your time, breathe, and give yourself the same patience you so freely give to everyone else.`,
+
+    comp: `You're stronger than you think, but you don't always have to be strong. It's okay to have days when you feel tired, uncertain, or simply don't have everything together. You deserve to be taken care of, too. I hope you never forget that difficult days don't define your entire story, and that it's okay to take things one step at a time.`,
+
+    thanks: `Even on days when things don't go as planned, I hope you continue to see the good in yourself and believe that better days are coming. You deserve happiness, peace, and all the beautiful things life has yet to offer. I'm always cheering for you, Mikay. You are loved more than you know. And whenever life feels a little too much, I hope you remember that you don't have to face everything alone. ♡`,
+
+    gift: {
+      title: "A Lavender Night",
+      text: `Tonight, do something slow just for you: a warm drink, a soft song, an early sleep. You've earned the rest. 💜`
+    }
+  },
+
+  {
+    name: "Shaina",
+    flower: "forgetmenot",
+    color: "#a9d4f5",
+
+    msg: `Forget-me-nots are tiny but unforgettable, and that's exactly you, Shaina. Even when we're far apart, you're never out of my thoughts. You have this beautiful way of making people feel remembered and loved, even through the smallest gestures.`,
+
+    comp: `You're loyal, thoughtful, and someone who never forgets the little things that matter. I hope you know that all the love and care you give never go unnoticed. Just as you make sure the people you love never feel forgotten, I hope you never forget how special you are, too.`,
+
+    thanks: `No matter how far life takes us or how busy things get, you'll always have a place in my heart. Thank you for being the kind of friend whose presence remains, even from miles away. I hope life gives you countless reasons to smile and reminds you that you deserve the same thoughtfulness, love, and care that you give so freely to others. You'll always be remembered, appreciated, and loved. ♡`,
+
+    gift: {
+      title: "A Promise",
+      text: `Wherever life takes us, I promise to keep making time for you. Always. 💙`
+    }
+  }
 ];
+
 
 // Secret messages inside the butterflies (add or remove lines freely)
 const BUTTERFLIES = [
@@ -195,7 +256,7 @@ $("#editBtn").onclick = () => {
 };
 function closeLetter() {
   $("#modal").hidden = true; visited.add(cur);
-  if (visited.size === FRIENDS.length) { visited.add("done"); toast("You opened every letter ♡ The final note Hello to my girlies! ♡ ", 6500); }
+  if (visited.size === FRIENDS.length) { visited.add("done"); toast("You opened every letter ♡ The final note is waiting for you…", 6500); }
 }
 document.querySelectorAll(".js-close").forEach(b => b.onclick = closeLetter);
 $("#modal").addEventListener("pointerdown", e => { if (e.target.id === "modal") closeLetter(); });
